@@ -59,7 +59,7 @@ process menu:
         Purchase menu.
         - If a customer selects an invalid item, you must display an error message and return them to the 
         Purchase menu.
-        - Purchasing an item prints the item name, cost, and the money remaining. Dispensing also returns a message:
+        - Purchasing an item prints all the associated information for that media type. Dispensing also returns a message:
           - All books purchased should print: 
               <br>"Enjoy your literary adventure! We hope this story captivates your imagination."
           - All movies purchased should print:
@@ -78,7 +78,25 @@ process menu:
         - The machine returns the customer's money using nickels, dimes, quarters, and dollars
         (using the smallest amount of coins possible).
         - The machine's current balance updates to $0 remaining.
-    4. After completing their purchase, the user returns to the "Main" menu ready for the next customer.
+    4. After completing their purchase, the user returns to the "Main" menu ready for the next customer. <br><br>
+Here is a sample of a movie purchase:
+
+>```
+>Enter Id: M001
+>ID: M001
+>Type: MOVIE
+>Title: The Shawshank Redemption
+>Release Year: 1994
+>Genre: Drama
+>Price: $14.99
+>Total available: 4
+>Director='Frank Darabont
+>RuntimeMinutes=142
+>Rating='R'
+>Enjoy your literary adventure! We hope this story captivates your imagination.
+>```
+
+
 8. The Media Machine application needs to log all transactions to prevent theft.
    - Each purchase must generate a line in a file called `Log.txt`.
    - The lines must follow the format shown in the following example.
@@ -166,3 +184,5 @@ For example:
 >
 >**TOTAL SALES** $429.39
 >```
+
+
