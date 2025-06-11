@@ -1,92 +1,168 @@
-# Module1Capstone
+## Module 1 Capstone - Media Machine Application
+
+You're developing an application for the newest Media Machine distributor,
+Elevated Editions Emporium. EEE allows uses to purchase different types of media.
+
+### Application requirements
+
+1. The distributer allows you to purchase books, movies, albums, video games, or audio books.
+   - Each item will have a name and a price.
+2. A main menu must display when the software runs, presenting the following options:
+    > ```
+    > (1) Display Media Items
+    > (2) Purchase
+    > (3) Exit
+    > ```
+3. The software reads its inventory from an input file when the application
+starts.
+4. The vending machine is automatically restocked each time the application runs (the program stops and you run it again -- this is the only time to restock).
+5. When the customer selects "(1) Display Media Items", they're presented with a submenu to filter by Books, Movies, Albums, Video Games, Audio Books, or everything:
+    >```
+    >(A) Books
+    >(B) Movies
+    >(C) Albums
+    >(D) Video Games
+    >(E) Audio Books
+    >(F) Return all
+    >```
+      The submenu will display a list of all items 
+with its quantity available:
+    - Each product has an identifier and a purchase price.
+    - A product that has run out must indicate that it's SOLD OUT.
+    >```
+    >ID     |Type          |Name                                        |Price     |Quantity
+    >B001   | BOOK         | The Great Gatsby                           | 10.99    | 20  
+    >B003   | BOOK         | 1984                                       | 9.75     | SOLD OUT
+    >```  
+1. When the customer selects "(2) Purchase", they're guided through the purchasing
+process menu:
+    ```
+    Current Money Provided: $2.00
+    
+    (1) Feed Money
+    (2) Select Product
+    (3) Finish Transaction
+    
+    ```
+7. The purchase process flow is as follows:
+    1. Selecting "(1) Feed Money" allows the customer to repeatedly feed money into the
+    machine in whole dollar amounts of 1, 5, 10, 20, or 50.  No other amounts of currency will be accepted.
+        - The "Current Money Provided" indicates how much money the customer
+        has fed into the machine.
+    2. Selecting "(2) Select item" allows the customer to select an item to
+    purchase.
+        - Show the list of items available and allow the customer to enter
+        a code to select an item.
+        - If the code doesn't exist, the program informs the customer and returns them
+        to the Purchase menu.
+        - If an item is currently sold out, the software informs the customer and returns them to the
+        Purchase menu.
+        - If a customer selects an invalid item, you must display an error message and return them to the 
+        Purchase menu.
+        - Purchasing an item prints the item name, cost, and the money remaining. Dispensing also returns a message:
+          - All books purchased should print: 
+              <br>"Enjoy your literary adventure! We hope this story captivates your imagination."
+          - All movies purchased should print:
+              <br>"Enjoy your literary adventure! We hope this story captivates your imagination."
+          - All albums purchased should print:
+              <br>"Let the music play! We hope these tracks bring you joy and get your feet tapping."
+          - All video games purchased should print:
+              <br>"Get ready to level up! We hope you have a blast exploring and conquering in your new game."
+          - All audio books purchased should print:
+              <br>"Sit back, relax, and let the story unfold. Enjoy your new audiobook!"
+<br>
+        - After the purchase has been made, the machine must update its balance
+        accordingly and return the customer to the Purchase menu.
+    3. Selecting "(3) Finish Transaction" allows the customer to complete the
+    transaction and receive any remaining change.
+        - The machine returns the customer's money using nickels, dimes, quarters, and dollars
+        (using the smallest amount of coins possible).
+        - The machine's current balance updates to $0 remaining.
+    4. After completing their purchase, the user returns to the "Main" menu ready for the next customer.
+8. The Media Machine application needs to log all transactions to prevent theft.
+   - Each purchase must generate a line in a file called `Log.txt`.
+   - The lines must follow the format shown in the following example.
+       - The first dollar amount is the amount deposited, spent, or given as change.
+       - The second dollar amount is the new balance.
+        ```
+        01/01/2025 12:00:00 PM FEED MONEY: $5.00 $5.00 
+        01/01/2025 12:00:15 PM FEED MONEY: $25.00 $30.00 
+        01/01/2025 12:00:20 PM MOVIE The Shawshank Redemption M001 $14.99 $15.01 
+        01/01/2025 12:00:15 PM FEED MONEY: $35.00 $50.01 
+        01/01/2025 12:01:25 PM VIDEO GAME Red Dead Redemption 2 VG001 $44.99 $5.02 
+        01/01/2025 12:01:35 PM GIVE CHANGE: $5.02 $0.00
+        01/01/2025 12:30:00 PM FEED MONEY: $25.00 $25.00 
+        01/01/2025 12:30:15 PM FEED MONEY: $20.00 $45.00 
+        01/01/2025 12:30:20 PM AUDIO BOOK DUNE AD001 $29.99 $15.01
+        01/01/2025 12:11:35 PM GIVE CHANGE: $15.01 $0.00
+        ```
+9. Create as many of your classes as possible to be "testable" classes. Limit console
+input and output to as few classes as possible.
+10. Sales Report
+    - Provide a "Hidden" menu option on the main menu ("4") that writes to a sales
+    report that shows the total sales by category. The name of the
+    file must include the date and time so each sales report is uniquely named.
+    - An example of the output format appears at the end of this file.
+11. Provide unit tests demonstrating that your code works correctly.
+___
+### Media data file
+The input file that stocks the item products is a comma `,` delimited file. Each line is a separate product in the file and follows this format:
+
+| Column Name   | Description |
+----------------|------------|
+| Type          | The media type of the product                                      |
+| Title         | Title of the media item                                            |
+| Release Year  | The year the media item was released                               |
+| Genre         |                                                                    |
+| Unique ID     | The code to be used for purchasing the item                        |
+| Price         | The purchase price for the item                                    |
+| Specific Att1 | Depending on the media item, this will be an attribute             |
+| Specific Att2 | Depending on the media item, this will be an attribute             |
+| Specific Att3 | Depending on the media item, this will be an attribute             |
+| Number of Copies | How many copies are available                                   |
+
+Specific Attributes:
+- For Books: SpecificAttribute1 is Author, SpecificAttribute2 is ISBN, SpecificAttribute3 is PageCount.
+- For Movies: SpecificAttribute1 is Director, SpecificAttribute2 is RuntimeMinutes, SpecificAttribute3 is Rating.
+- For Albums: SpecificAttribute1 is Artist, SpecificAttribute2 is NumberOfTracks, SpecificAttribute3 is RecordLabel.
+- For Video Games: 
+    <br>SpecificAttribute1 is platform (String): e.g., "PC", "PlayStation 5", "Xbox Series X", "Nintendo Switch", 
+    <br>SpecificAttribute2 is developer (String): e.g., "Nintendo", "Rockstar Games", "CD Projekt Red", <br>SpecificAttribute3 is esrbRating (String): e.g., "E for Everyone", "T for Teen", "M for Mature"
+- For Audio Books: 
+     <br>SpecificAttribute1 is narrator, 
+     <br>SpecificAttribute2 is durationMinutes, 
+     <br>SpecificAttribute3 is author
 
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+For example:
 
 ```
-cd existing_repo
-git remote add origin https://git.techelevator.com/campuses/cbus/may-2025/java/student-pairs/baseproject/module1capstone.git
-git branch -M main
-git push -uf origin main
+BOOK,The Great Gatsby,1925,Classic,B001,10.99,F. Scott Fitzgerald,9780743273565,180,5
+BOOK,To Kill a Mockingbird,1960,Classic,B002,12.50,Harper Lee,9780061120084,324,10
+MOVIE,The Shawshank Redemption,1994,Drama,M001,14.99,Frank Darabont,142,R,30
+MOVIE,The Godfather,1972,Crime,M002,13.50,Francis Ford Coppola,175,R,40
+ALBUM,Thriller,1982,Pop,A001,10.99,Michael Jackson,9,Epic,2
+ALBUM,The Dark Side of the Moon,1973,Progressive Rock,A002,12.50,Pink Floyd,10,Harvest,10
+VIDEOGAME,The Witcher 3: Wild Hunt,2015,RPG,VG001,39.99,PC,CD Projekt Red,M for Mature,4
+VIDEOGAME,Red Dead Redemption 2,2018,Action-Adventure,VG002,49.99,PlayStation 4,Rockstar Games,M for Mature,6
+AUDIOBOOK,Dune,2019,Sci-Fi,AB001,29.99,Scott Brick,1260,Frank Herbert,10
+AUDIOBOOK,The Martian,2014,Sci-Fi,AB002,22.50,R.C. Bray,652,Andy Weir,15
 ```
 
-## Integrate with your tools
+**An input file is in your repository: `mediaInput.csv`.**
 
-- [ ] [Set up project integrations](https://git.techelevator.com/campuses/cbus/may-2025/java/student-pairs/baseproject/module1capstone/-/settings/integrations)
+ ---
+### Sales report
+The output sales report file is pipe-delimited. Each line is a separate category with the number of sales for the applicable product and the total dollar amount of the sales. At the end of the report is a blank line followed by the **TOTAL SALES** dollar amount indicating the gross sales from the vending machine.
 
-## Collaborate with your team
+For example:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+>```
+>BOOKS      |  12| $144.42
+>MOVIES     |   2| $ 23.98
+>ALBUMS     |   0|
+>VIDEOGAMES |   6| $248.00
+>AUDIOBOOKS |   1| $ 12.99
+>
+>**TOTAL SALES** $429.39
+>```
