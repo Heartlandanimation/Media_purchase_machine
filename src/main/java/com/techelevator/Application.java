@@ -1,5 +1,8 @@
 package com.techelevator;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
@@ -95,9 +98,10 @@ public class Application {
 //		//printMainMenu();
 //
 //	}
-//	public List<Product> loadFile(){
-//
-//	}
+	public List<Product> loadFile(){
+		File productList = new File(mediaInput.csv);
+
+	}
 
 
 }
