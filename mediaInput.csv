@@ -1,4 +1,3 @@
-TYPE,Title,ReleaseYear,Genre,UniqueID,PurchasePrice,SpecificAttribute1,SpecificAttribute2,SpecificAttribute3, TotalAvailable
 BOOK,The Great Gatsby,1925,Classic,B001,10.99,F. Scott Fitzgerald,9780743273565,180,20
 BOOK,To Kill a Mockingbird,1960,Classic,B002,12.50,Harper Lee,9780061120084,324,30
 BOOK,1984,1949,Dystopian,B003,9.75,George Orwell,9780451524935,328,5
