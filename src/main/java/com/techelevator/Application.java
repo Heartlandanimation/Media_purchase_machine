@@ -1,11 +1,11 @@
 package com.techelevator;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 import java.util.logging.Logger;
 
 public class Application {
-
 	private final Scanner userInput = new Scanner(System.in);
 	private Logger logger;
 	private List<Product> productList;
@@ -20,6 +20,7 @@ public class Application {
 
 		Scanner userInput = new Scanner(System.in);
 		boolean exit = false;
+		boolean exitProductMenu = false;
 
 		System.out.println("----- Welcome to the Media Machine! -----");
 		System.out.println("-----------------------------------------");
@@ -29,18 +30,39 @@ public class Application {
 		while (!exit) {
 			mainMenu();
 			String input = userInput.nextLine();
-
 			int choice = Integer.parseInt(input);
 
 			switch (choice) {
 				case 1:
 					productMenu();
+					String productChoice = userInput.nextLine();
+					while (!exitProductMenu){
+						if(productChoice.equals("A")){
+							System.out.println("book list");
+							break;
+						} else if (productChoice.equals("B")) {
+							System.out.println("movie list");
+							break;
+						} else if (productChoice.equals("C")){
+							System.out.println("album List");
+							break;
+						} else if (productChoice.equals("D")){
+							System.out.println("videosgames list");
+							break;
+						} else if (productChoice.equals("E")) {
+							System.out.println("Audiobooks");
+							break;
+						} else if (productChoice.equals("F")){
+							exitProductMenu = true;
+						}
+					}
+					exit = true;
 					break;
 				case 2:
-
+					//add stuff here
 					break;
 				case 3:
-
+					exit = true;
 					break;
 				default:  // final else - if you didn't type 1, 2, 3, or 4
 					System.out.println("Invalid entry!");
@@ -55,6 +77,7 @@ public class Application {
 		System.out.println("(2) Purchase");
 		System.out.println("(3) Exit");
 		System.out.print("Enter choice: ");
+
 	}
 
 	public static void productMenu() {
@@ -66,7 +89,7 @@ public class Application {
 		System.out.println("(F) Return all");
 		System.out.print("Enter choice: ");
 	}
-	
+
 //	public void run(){
 //		productList = loadFile(); //loads csv file
 //		//printMainMenu();

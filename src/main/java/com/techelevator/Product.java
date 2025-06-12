@@ -14,17 +14,16 @@ public class Product extends Application{
 
     private double price;
 
-    private String creator;
-
     private int quantity;
 
-    public Product(String type, String title, int year, String genre, String uniqueID, double price, String creator){
+    public Product(String type, String title, int year, String genre, String uniqueID, double price, int quantity){
         this.type = type;
         this.title = title;
         this.year = year;
         this.genre = genre;
         this.uniqueID = uniqueID;
         this.price = price;
-        this.creator = creator;
+        this.quantity = quantity;
     }
+
 }
