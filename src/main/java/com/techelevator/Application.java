@@ -2,7 +2,10 @@ package com.techelevator;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
@@ -93,15 +96,38 @@ public class Application {
 		System.out.print("Enter choice: ");
 	}
 
+	public  void fillingTheEmptyArrayWithContent() throws FileNotFoundException {
+		List<Product> ProductList = new ArrayList<>();
+		File file = new File("mediaInput.csv");
+		Scanner fileInput = new Scanner(file);
+		while (fileInput.hasNextLine()){
+			String line = fileInput.nextLine();
+			String[] parts = line.split(",");
+			String type = parts[0];
+			String title = parts[1];
+			int year = Integer.parseInt(parts[2]);
+			String Genre = parts[3];
+			String UniqueID = parts[4];
+			BigDecimal price = new BigDecimal(parts[5]);
+
+
+			int numberOfCopies = Integer.parseInt(parts[9]);
+
+
+		}
+
+	}
+
+
 //	public void run(){
 //		productList = loadFile(); //loads csv file
 //		//printMainMenu();
 //
 //	}
-	public List<Product> loadFile(){
-		File productList = new File(mediaInput.csv);
-
-	}
+//	public List<Product> loadFile(){
+//		File productList = new File(mediaInput.csv);
+//
+//	}
 
 
 }
