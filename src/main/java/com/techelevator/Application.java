@@ -56,6 +56,7 @@ public class Application {
 									System.out.println(prod);
 								}
 							}
+							exitProductMenu = true;
 						} else if (productChoice.equals("B")) {
 							for (Product prod: productList){
 								if (prod.getType().equals("MOVIE")){
@@ -64,19 +65,19 @@ public class Application {
 							}
 						} else if (productChoice.equals("C")){
 							for (Product prod: productList){
-								if (prod.getType().equals("ALBUMS")){
+								if (prod.getType().equals("ALBUM")){
 									System.out.println(prod);
 								}
 							}
 						} else if (productChoice.equals("D")){
 							for (Product prod: productList){
-								if (prod.getType().equals("VIDEOGAMES")){
+								if (prod.getType().equals("VIDEOGAME")){
 									System.out.println(prod);
 								}
 							}
 						} else if (productChoice.equals("E")) {
 							for (Product prod: productList){
-								if (prod.getType().equals("AUDIOBOOKS")){
+								if (prod.getType().equals("AUDIOBOOK")){
 									System.out.println(prod);
 								}
 							}
@@ -118,7 +119,7 @@ public class Application {
 		System.out.print("Enter choice: ");
 	}
 
-
+// Money Manager class goes here
 
 
 //	public void run(){

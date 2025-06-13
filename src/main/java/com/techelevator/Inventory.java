@@ -51,6 +51,13 @@ public class Inventory {
                 VideoGame videoGame = new VideoGame(type, title, year, genre, uniqueID, price, platform, developer, ESRB, quantity);
                 ProductList.add(videoGame);
             }
+            if (type.equals("AUDIOBOOK")){
+                String author = parts[6];
+                int duration = Integer.parseInt(parts[7]);
+                String narrator = parts[8];
+                AudioBook audioBook = new AudioBook(type, title, year, genre, uniqueID, price, author, duration, narrator, quantity);
+                ProductList.add(audioBook);
+            }
 
         }
 
