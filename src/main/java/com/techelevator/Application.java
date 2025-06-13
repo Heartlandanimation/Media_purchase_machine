@@ -22,11 +22,18 @@ public class Application {
 //		logger = new Logger("file.txt");
 //	}
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws FileNotFoundException {
 
-		Scanner userInput = new Scanner(System.in);
+		Application app = new Application();
+		app.run();
+	}
+
+	public void run() throws FileNotFoundException {
+//		Scanner userInput = new Scanner(System.in);
 		boolean exit = false;
 		boolean exitProductMenu = false;
+		Inventory inventory = new Inventory();
+		productList = inventory.createProductList();
 
 		System.out.println("----- Welcome to the Media Machine! -----");
 		System.out.println("-----------------------------------------");
@@ -44,20 +51,35 @@ public class Application {
 					String productChoice = userInput.nextLine();
 					while (!exitProductMenu){
 						if(productChoice.equals("A")){
-							System.out.println("book list");
-							break;
+							for (Product prod: productList){
+								if (prod.getType().equals("BOOK")){
+									System.out.println(prod);
+								}
+							}
 						} else if (productChoice.equals("B")) {
-							System.out.println("movie list");
-							break;
+							for (Product prod: productList){
+								if (prod.getType().equals("MOVIE")){
+									System.out.println(prod);
+								}
+							}
 						} else if (productChoice.equals("C")){
-							System.out.println("album List");
-							break;
+							for (Product prod: productList){
+								if (prod.getType().equals("ALBUMS")){
+									System.out.println(prod);
+								}
+							}
 						} else if (productChoice.equals("D")){
-							System.out.println("videosgames list");
-							break;
+							for (Product prod: productList){
+								if (prod.getType().equals("VIDEOGAMES")){
+									System.out.println(prod);
+								}
+							}
 						} else if (productChoice.equals("E")) {
-							System.out.println("Audiobooks");
-							break;
+							for (Product prod: productList){
+								if (prod.getType().equals("AUDIOBOOKS")){
+									System.out.println(prod);
+								}
+							}
 						} else if (productChoice.equals("F")){
 							exitProductMenu = true;
 						}
@@ -96,27 +118,7 @@ public class Application {
 		System.out.print("Enter choice: ");
 	}
 
-	public  void fillingTheEmptyArrayWithContent() throws FileNotFoundException {
-		List<Product> ProductList = new ArrayList<>();
-		File file = new File("mediaInput.csv");
-		Scanner fileInput = new Scanner(file);
-		while (fileInput.hasNextLine()){
-			String line = fileInput.nextLine();
-			String[] parts = line.split(",");
-			String type = parts[0];
-			String title = parts[1];
-			int year = Integer.parseInt(parts[2]);
-			String Genre = parts[3];
-			String UniqueID = parts[4];
-			BigDecimal price = new BigDecimal(parts[5]);
 
-
-			int numberOfCopies = Integer.parseInt(parts[9]);
-
-
-		}
-
-	}
 
 
 //	public void run(){
