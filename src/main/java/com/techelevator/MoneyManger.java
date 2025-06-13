@@ -108,7 +108,7 @@ public class MoneyManger {
             System.out.println("After Buying a book your balance after buy a book is: " + currentWallet);
         }
         if (userInput.contains("N") || userInput.contains("n")) {
-            System.out.println("Thank you for donation /n Our Ceo's need more bonuses");
+            System.out.println("Thank you for donation \nOur Ceo's need more bonuses");
         }
 
 
