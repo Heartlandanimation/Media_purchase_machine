@@ -93,6 +93,7 @@ public class Application {
 					break;
 				case 2:
 					//add stuff here
+					//this will be where we put the Money menu I think
 					break;
 				case 3:
 					exit = true;
@@ -122,6 +123,24 @@ public class Application {
 		System.out.println("(F) Return all");
 		System.out.print("Enter choice: ");
 	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Money Manager class goes here
 
