@@ -24,7 +24,6 @@ public class Inventory {
             BigDecimal price = new BigDecimal(parts[5]);
             int quantity = Integer.parseInt(parts[9]);
             if(type.equals("BOOK")){
-                // Fucking around
                 String author = parts[6];
                 String ISBN = parts[7];
                 int pageCount = Integer.parseInt(parts[8]);

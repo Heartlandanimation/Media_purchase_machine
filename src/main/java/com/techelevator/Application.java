@@ -53,42 +53,45 @@ public class Application {
 					MenuOptions.productMenu();
 					String productChoice = userInput.nextLine();
 					while (!exitProductMenu){
-						if(productChoice.equals("A")){
+						if(productChoice.equalsIgnoreCase("A")){
 							for (Product prod: productList){
 								if (prod.getType().equals("BOOK")){
 									System.out.println(prod);
 								}
 							}
 							exitProductMenu = true;
-						} else if (productChoice.equals("B")) {
+						} else if (productChoice.equalsIgnoreCase("B")) {
 							for (Product prod: productList){
 								if (prod.getType().equals("MOVIE")){
 									System.out.println(prod);
 								}
 							}
 							exitProductMenu = true;
-						} else if (productChoice.equals("C")){
+						} else if (productChoice.equalsIgnoreCase("C")){
 							for (Product prod: productList){
 								if (prod.getType().equals("ALBUM")){
 									System.out.println(prod);
 								}
 							}
 							exitProductMenu = true;
-						} else if (productChoice.equals("D")){
+						} else if (productChoice.equalsIgnoreCase("D")){
 							for (Product prod: productList){
 								if (prod.getType().equals("VIDEOGAME")){
 									System.out.println(prod);
 								}
 							}
 							exitProductMenu = true;
-						} else if (productChoice.equals("E")) {
+						} else if (productChoice.equalsIgnoreCase("E")) {
 							for (Product prod: productList){
 								if (prod.getType().equals("AUDIOBOOK")){
 									System.out.println(prod);
 								}
 							}
 							exitProductMenu = true;
-						} else if (productChoice.equals("F")){
+						} else if (productChoice.equalsIgnoreCase("F")){
+							for (Product item : productList){
+								System.out.println(item.toString());
+							}
 							exitProductMenu = true;
 						}
 					}
@@ -104,8 +107,9 @@ public class Application {
 
 						}
 						if (moneyMenuChoice.equals("2")){
-							System.out.println("Testing Random Shit");
-
+							for (Product item : productList){
+								System.out.println(item.toString());
+							}
 						}
 						if (moneyMenuChoice.equals("3")){
 							moneyManger.returnChange();
