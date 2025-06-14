@@ -32,22 +32,25 @@ public class Application {
 //		Scanner userInput = new Scanner(System.in);
 		boolean exit = false;
 		boolean exitProductMenu = false;
+		boolean exitMoneyMenu = false;
 		Inventory inventory = new Inventory();
 		productList = inventory.createProductList();
+		MoneyManger moneyManger = new MoneyManger();
 
+		System.out.println("-----------------------------------------");
 		System.out.println("----- Welcome to the Media Machine! -----");
 		System.out.println("-----------------------------------------");
 
 
 
 		while (!exit) {
-			mainMenu();
+			MenuOptions.mainMenu();
 			String input = userInput.nextLine();
 			int choice = Integer.parseInt(input);
 
 			switch (choice) {
 				case 1:
-					productMenu();
+					MenuOptions.productMenu();
 					String productChoice = userInput.nextLine();
 					while (!exitProductMenu){
 						if(productChoice.equals("A")){
@@ -89,11 +92,27 @@ public class Application {
 							exitProductMenu = true;
 						}
 					}
-					exit = true;
+					exitProductMenu = true;
 					break;
 				case 2:
-					//add stuff here
-					//this will be where we put the Money menu I think
+					//Version we want to work
+					MenuOptions.moneyMenu(moneyManger.getCurrentBalance());
+					while (!exitMoneyMenu){
+						String moneyMenuChoice = userInput.nextLine();
+						if (moneyMenuChoice.equals("1")){
+							moneyManger.feedMoney();
+
+						}
+						if (moneyMenuChoice.equals("2")){
+							System.out.println("Testing Random Shit");
+
+						}
+						if (moneyMenuChoice.equals("3")){
+							moneyManger.returnChange();
+
+						}
+
+					}
 					break;
 				case 3:
 					exit = true;
@@ -105,24 +124,9 @@ public class Application {
 		}
 	}
 
-	public static void mainMenu(){
-		System.out.println("--------------- Main Menu ---------------");
-		System.out.println("(1) Display Media Items");
-		System.out.println("(2) Purchase");
-		System.out.println("(3) Exit");
-		System.out.print("Enter choice: ");
 
-	}
 
-	public static void productMenu() {
-		System.out.println("(A) Books");
-		System.out.println("(B) Movies");
-		System.out.println("(C) Albums");
-		System.out.println("(D) Video Games");
-		System.out.println("(E) Audio Books");
-		System.out.println("(F) Return all");
-		System.out.print("Enter choice: ");
-	}
+
 
 
 

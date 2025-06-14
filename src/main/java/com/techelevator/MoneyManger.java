@@ -3,23 +3,26 @@ package com.techelevator;
 import java.util.Scanner;
 import java.util.Set;
 
-public class MoneyManger {
-    public static void main(String[] args) {
-        double currentWallet = 2.00;
+public class MoneyManger extends MenuOptions{
+
+    private double currentBalance = 2.00;
+
+    public double getCurrentBalance() {
+        return currentBalance;
+    }
+
+    public void feedMoney() {
+
         boolean isDone = false;
-        double catcherInTheRye = 9.54;
 
         Scanner input = null;
+        String userInput;
         while (!isDone) {
             System.out.println("Please Select the Amount of money you want to feed: ");
             System.out.println("(int) 1, 5, 10, 20, or 50: ");
             input = new Scanner(System.in);
-            String userInput = input.nextLine();
-            // Checking to make sure things are chill
-            //Commenting Out
-            //System.out.println("(Checked moment) you entered: " + userInput);
+            userInput = input.nextLine();
 
-            //Parsing userInputs Strings into Ints
             Set<Integer> validAmounts = Set.of(1, 5, 10, 20, 50);
             int parsedUserInputString = Integer.parseInt(userInput);
 
@@ -28,38 +31,31 @@ public class MoneyManger {
                 System.out.println("Please select a valid Currency amount");
                 System.out.println("Insert either 1, 5, 10, 20, 50");
             } else {
-                currentWallet += parsedUserInputString;
+                currentBalance += parsedUserInputString;
                 System.out.println("**********************************");
-                System.out.println("your wallet now has: $" + currentWallet);
+                System.out.println("your wallet now has: $" + currentBalance);
                 System.out.println("**********************************");
                 System.out.println("Would you like to add More Money? Y/N");
                 userInput = input.nextLine();
-                //This is where we passed in a new method from Below
-                //
-                doYouWantMore(userInput);
-
-                //This needs to be all done
-                isDone = true;
+                if (userInput.equals("Y")) {
+                    isDone = false;
+                } else if (userInput.equals("N")) {
+                    isDone = true;
+                }
             }
         }
+        MenuOptions.moneyMenu(getCurrentBalance());
 
-        System.out.println("**********************************");
-        System.out.println("Do you want to Buy a book?: Y/N");
-        String userInput = input.nextLine();
-        if (userInput.contains("Y") || userInput.contains("y")) {
-            currentWallet = (currentWallet - catcherInTheRye);
-            // Prints List (In a perfect world)
-            System.out.println("After Buying a book your balance after buy a book is: " + currentWallet);
-        }
-        if (userInput.contains("N") || userInput.contains("n")) {
-            System.out.println("Going Back to Main Menu");
-        }
+    }
+    public void returnChange(){
+
+        Scanner input = new Scanner(System.in);
 
         System.out.println("**********************************");
         System.out.println("Would you like your change? Y/N");
-        userInput = input.nextLine();
+        String userInput = input.nextLine();
         if (userInput.contains("Y") || userInput.contains("y")) {
-            System.out.println("Current wallet amount before computation: " + currentWallet);
+            System.out.println("Current wallet amount before computation: " + currentBalance);
             int dollars = 0;
             int quarters = 0;
             int dimes = 0;
@@ -68,101 +64,39 @@ public class MoneyManger {
             boolean computation = false;
 
             while (!computation) {
-                if( currentWallet > 0){
-                dollars = (int) (currentWallet / 1);
-                currentWallet -= dollars;
-            }
-                if(currentWallet > 0) {
-                    quarters = (int) (currentWallet / 0.25);
-                    currentWallet -= (quarters * 0.25);
-                    computation = true;
+                if (currentBalance > 0) {
+                    dollars = (int) (currentBalance / 1);
+                    currentBalance -= dollars;
                 }
+                if (currentBalance > 0) {
+                    quarters = (int) (currentBalance / 0.25);
+                    currentBalance -= (quarters * 0.25);
+                }
+                if (currentBalance > 0) {
+                    dimes = (int) (currentBalance / 0.10);
+                    currentBalance -= dimes;
+                }
+                if (currentBalance > 0) {
+                    nickels = (int) (currentBalance / 0.05);
+                    currentBalance -= nickels;
+                }
+                if (currentBalance > 0) {
+                    pennies = (int) (currentBalance / 0.01);
+                    currentBalance -= pennies;
+                }
+                computation = true;
+                System.out.println("Current Wallet is: " + currentBalance);
+                System.out.println("your changes is: \n" + "Dollars: " + dollars + "\nQuarters: " + quarters + "\nDimes: " + dimes + "\nNickels: " + nickels + "\nPennies: " + pennies);
 
+            }
 
-
-
-
-//            else if (currentWallet > 0) {
-//                quarters = (int) (currentWallet / 0.25);
-//                currentWallet -= quarters;
-//            }
-//            else if (currentWallet > 0) {
-//                dimes = (int) (currentWallet / 0.10);
-//                currentWallet -= dimes;
-//            }
-//           else if (currentWallet > 0) {
-//                nickels = (int) (currentWallet / 0.05);
-//                currentWallet -= nickels;
-//            }
-//           else if (currentWallet > 0) {
-//                pennies = (int) (currentWallet / 0.01);
-//                currentWallet -= pennies;
-//            }
-//            computation = true;
-            System.out.println("Current Wallet is: " + currentWallet);
-            System.out.println("your changes is: \n" + "Dollars: " + dollars + "\nQuarters: " + quarters);
-
-        }
-
-            // Prints List (In a perfect world)
-            System.out.println("After Buying a book your balance after buy a book is: " + currentWallet);
+            System.out.println("Thank you for using the Media Machine!");
         }
         if (userInput.contains("N") || userInput.contains("n")) {
-            System.out.println("Thank you for donation \nOur Ceo's need more bonuses");
-        }
-
-
-
-
-    }
-
-
-    // 1) Feeding Money in
-            // a) adding in valid amount
-            // b) are you done? (Y/N)
-            // c) Valid entrees only
-            // d) are you done? (Y/N)
-            // e) would like to purchase an item (Y/N)?
-
-    // 2) Pulling up Inventory with Prices
-            // a) would like to purchase an item?
-                // b) select Item type
-                // c) select item title
-
-    // 3) Purchasing Items
-                //would you like to purchase this item (Y/N)
-
-    //  (Yes)
-                // a)Subtract $ from wallet
-                // b) Print remaining money
-                // c)"Enjoy your Item!"
-    //   (No)
-                // a) are you done? (Y/N)
-                // b) Go to item Screen
-
-
-    // 4) Done with Purchases
-            // a) are you done? (Y/N)
-
-    // (Yes)
-            // a) Print thank you for shopping with us!
-
-    // (No)
-            // a) main menu
-
-
-
-    public static void doYouWantMore(String userInput){
-        boolean done = false;
-        while (!done){
-            if (userInput.contains("Y") || userInput.contains("y")) {
-                System.out.println("Standby");
-                done = true;
-            }
-            else if (userInput.contains("N") || userInput.contains("n")) {
-                System.out.println("Done Adding money");
-                done = true;
-            }
+            System.out.println("Thank you for donation \nOur Ceo needs a bonus");
         }
     }
+
+
+
 }
